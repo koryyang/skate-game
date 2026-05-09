@@ -1,0 +1,238 @@
+:root {
+  --ink: #f8fbff;
+  --muted: #a9b4c6;
+  --line: rgba(255, 255, 255, 0.16);
+  --panel: rgba(9, 16, 24, 0.72);
+  --panel-strong: rgba(8, 12, 18, 0.88);
+  --pink: #ff5c9a;
+  --cyan: #43d7ff;
+  --lime: #b8ff5a;
+  --amber: #ffc857;
+  --danger: #ff4b4b;
+  --road: #242d38;
+  --road-edge: #111820;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+  overflow-x: hidden;
+}
+
+body {
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 18% 15%, rgba(67, 215, 255, 0.18), transparent 30%),
+    linear-gradient(135deg, #101820 0%, #17222f 42%, #24162a 100%);
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+}
+
+button {
+  font: inherit;
+}
+
+.page-shell {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  padding: clamp(14px, 2vw, 28px);
+}
+
+.boot-screen {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  color: var(--muted);
+  letter-spacing: 0;
+}
+
+.game-shell {
+  position: relative;
+  width: min(100%, 430px);
+  height: min(100vh - 28px, 760px);
+  min-height: 640px;
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #080d13;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.36);
+}
+
+.game-frame {
+  position: absolute;
+  inset: 0;
+  touch-action: none;
+}
+
+.game-frame canvas {
+  display: block;
+  touch-action: none;
+}
+
+.hud {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(10px, 3vw, 16px);
+}
+
+.hud-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.score-strip {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.stat {
+  min-width: 72px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  backdrop-filter: blur(12px);
+}
+
+.stat span {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+  text-transform: uppercase;
+}
+
+.stat strong {
+  display: block;
+  margin-top: 2px;
+  font-size: clamp(18px, 6vw, 28px);
+  line-height: 1;
+}
+
+.action-row {
+  pointer-events: auto;
+  display: flex;
+  gap: 6px;
+}
+
+.icon-button,
+.mobile-button {
+  display: inline-grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--ink);
+  background: var(--panel);
+  cursor: pointer;
+  backdrop-filter: blur(12px);
+  transition:
+    transform 140ms ease,
+    border-color 140ms ease,
+    background 140ms ease;
+}
+
+.icon-button:hover,
+.mobile-button:hover {
+  transform: translateY(-1px);
+  border-color: rgba(255, 255, 255, 0.36);
+  background: var(--panel-strong);
+}
+
+.icon-button:active,
+.mobile-button:active {
+  transform: translateY(0);
+}
+
+.center-card {
+  pointer-events: auto;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(88vw, 350px);
+  transform: translate(-50%, -50%);
+  padding: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 8px;
+  background: rgba(7, 11, 16, 0.86);
+  text-align: center;
+  backdrop-filter: blur(16px);
+}
+
+.center-card h1,
+.center-card h2 {
+  margin: 0;
+  font-size: clamp(30px, 10vw, 44px);
+  line-height: 1;
+}
+
+.center-card p {
+  margin: 12px 0 18px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.primary-button {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 8px;
+  color: #061017;
+  background: linear-gradient(135deg, var(--cyan), var(--lime));
+  cursor: pointer;
+  font-weight: 800;
+}
+
+.mobile-controls {
+  pointer-events: auto;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+@media (max-width: 720px) {
+  .page-shell {
+    padding: 0;
+  }
+
+  .game-shell {
+    width: 100vw;
+    height: 100vh;
+    min-height: 100vh;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .stat {
+    min-width: 74px;
+    padding: 8px 10px;
+  }
+
+  .mobile-button {
+    width: 50px;
+    height: 50px;
+  }
+}
