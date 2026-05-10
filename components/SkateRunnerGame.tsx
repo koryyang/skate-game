@@ -483,13 +483,15 @@ export default function SkateRunnerGame() {
             g.fillRoundedRect(-36, 24, 72, 12, 4);
           } else if (kind === "barrier") {
             g.fillStyle(0x111820, 1);
-            g.fillRoundedRect(-46, -34, 92, 74, 8);
+            g.fillRoundedRect(-50, -58, 100, 106, 10);
             g.fillStyle(0xff4b4b, 1);
-            g.fillRoundedRect(-36, -24, 72, 16, 6);
+            g.fillRoundedRect(-40, -46, 80, 18, 6);
             g.fillStyle(0xf8fbff, 1);
-            g.fillRoundedRect(-36, 0, 72, 14, 6);
+            g.fillRoundedRect(-40, -16, 80, 16, 6);
             g.fillStyle(0xff4b4b, 1);
-            g.fillRoundedRect(-36, 22, 72, 14, 6);
+            g.fillRoundedRect(-40, 14, 80, 18, 6);
+            g.fillStyle(0xffc857, 1);
+            g.fillRoundedRect(-24, 38, 48, 10, 4);
           } else {
             g.lineStyle(10, 0xb8ff5a, 1);
             g.beginPath();
